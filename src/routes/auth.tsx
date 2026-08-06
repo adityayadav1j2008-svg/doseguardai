@@ -244,7 +244,7 @@ function AuthPage() {
         <p className="mt-7 text-center text-xs leading-6 text-muted-foreground">
           Demo accounts: <span className="text-foreground">john@example.com</span> /{" "}
           <span className="text-foreground">sarah@example.com</span> — password{" "}
-          <span className="text-foreground">Password123</span>
+          <span className="text-foreground">DoseGuard#2026</span>
         </p>
       </motion.div>
     </div>
