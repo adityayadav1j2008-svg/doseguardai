@@ -14,7 +14,170 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      chat_messages: {
+        Row: {
+          created_at: string
+          id: string
+          parts: Json
+          role: string
+          sdk_message_id: string | null
+          thread_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          parts?: Json
+          role: string
+          sdk_message_id?: string | null
+          thread_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          parts?: Json
+          role?: string
+          sdk_message_id?: string | null
+          thread_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "chat_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_threads: {
+        Row: {
+          created_at: string
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      health_readings: {
+        Row: {
+          dose_mg: number | null
+          heart_rate: number | null
+          id: string
+          recorded_at: string
+          spo2: number | null
+          temperature: number | null
+          user_id: string
+        }
+        Insert: {
+          dose_mg?: number | null
+          heart_rate?: number | null
+          id?: string
+          recorded_at?: string
+          spo2?: number | null
+          temperature?: number | null
+          user_id: string
+        }
+        Update: {
+          dose_mg?: number | null
+          heart_rate?: number | null
+          id?: string
+          recorded_at?: string
+          spo2?: number | null
+          temperature?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      medication_reminders: {
+        Row: {
+          created_at: string
+          dosage: string
+          id: string
+          medicine: string
+          scheduled_time: string
+          taken: boolean
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          dosage?: string
+          id?: string
+          medicine: string
+          scheduled_time?: string
+          taken?: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          dosage?: string
+          id?: string
+          medicine?: string
+          scheduled_time?: string
+          taken?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          age: number | null
+          avatar_url: string | null
+          created_at: string
+          email: string
+          full_name: string
+          gender: string | null
+          height_cm: number | null
+          id: string
+          medical_conditions: string[]
+          updated_at: string
+          weight_kg: number | null
+        }
+        Insert: {
+          age?: number | null
+          avatar_url?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          gender?: string | null
+          height_cm?: number | null
+          id: string
+          medical_conditions?: string[]
+          updated_at?: string
+          weight_kg?: number | null
+        }
+        Update: {
+          age?: number | null
+          avatar_url?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          gender?: string | null
+          height_cm?: number | null
+          id?: string
+          medical_conditions?: string[]
+          updated_at?: string
+          weight_kg?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
