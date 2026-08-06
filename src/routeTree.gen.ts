@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProblemRouteImport } from './routes/problem'
 import { Route as SolutionRouteImport } from './routes/solution'
 
@@ -36,6 +37,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProblemRoute = ProblemRouteImport.update({
   id: '/problem',
   path: '/problem',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/architecture': typeof ArchitectureRoute
   '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
   '/problem': typeof ProblemRoute
   '/solution': typeof SolutionRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/architecture': typeof ArchitectureRoute
   '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
   '/problem': typeof ProblemRoute
   '/solution': typeof SolutionRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/architecture': typeof ArchitectureRoute
   '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
   '/problem': typeof ProblemRoute
   '/solution': typeof SolutionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/architecture' | '/auth' | '/problem' | '/solution'
+    | '/'
+    | '/about'
+    | '/architecture'
+    | '/auth'
+    | '/contact'
+    | '/problem'
+    | '/solution'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/architecture' | '/auth' | '/problem' | '/solution'
+  to:
+    | '/'
+    | '/about'
+    | '/architecture'
+    | '/auth'
+    | '/contact'
+    | '/problem'
+    | '/solution'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/architecture'
     | '/auth'
+    | '/contact'
     | '/problem'
     | '/solution'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ArchitectureRoute: typeof ArchitectureRoute
   AuthRoute: typeof AuthRoute
+  ContactRoute: typeof ContactRoute
   ProblemRoute: typeof ProblemRoute
   SolutionRoute: typeof SolutionRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/problem': {
       id: '/problem'
       path: '/problem'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ArchitectureRoute: ArchitectureRoute,
   AuthRoute: AuthRoute,
+  ContactRoute: ContactRoute,
   ProblemRoute: ProblemRoute,
   SolutionRoute: SolutionRoute,
 }
