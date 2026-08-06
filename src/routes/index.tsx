@@ -140,7 +140,7 @@ function Home() {
               transition={{ duration: 0.65, delay: 0.18 }}
               className="mt-10 flex flex-wrap gap-3"
             >
-              <LinkButton to="/auth" search={{ mode: "signup" }} size="lg">
+              <LinkButton to="/auth" size="lg">
                 Get started free
               </LinkButton>
               <LinkButton to="/solution" variant="glass" size="lg">
@@ -265,7 +265,7 @@ function Home() {
               assistant with demo patient data.
             </p>
             <div className="relative mt-9 flex flex-wrap justify-center gap-3">
-              <LinkButton to="/auth" search={{ mode: "signup" }} size="lg">
+              <LinkButton to="/auth" size="lg">
                 Create free account
               </LinkButton>
               <LinkButton to="/contact" variant="glass" size="lg">

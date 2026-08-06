@@ -82,7 +82,7 @@ export function Navbar() {
                 <LinkButton to="/auth" variant="ghost" size="sm">
                   Sign in
                 </LinkButton>
-                <LinkButton to="/auth" search={{ mode: "signup" }} size="sm">
+                <LinkButton to="/auth" size="sm">
                   Get started
                 </LinkButton>
               </>
@@ -133,7 +133,7 @@ export function Navbar() {
                     <LinkButton to="/auth" variant="glass" size="sm">
                       Sign in
                     </LinkButton>
-                    <LinkButton to="/auth" search={{ mode: "signup" }} size="sm">
+                    <LinkButton to="/auth" size="sm">
                       Get started
                     </LinkButton>
                   </>
