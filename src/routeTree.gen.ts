@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ProblemRouteImport } from './routes/problem'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SolutionRouteImport } from './routes/solution'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
@@ -54,6 +55,11 @@ const ProblemRoute = ProblemRouteImport.update({
   path: '/problem',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SolutionRoute = SolutionRouteImport.update({
   id: '/solution',
   path: '/solution',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/problem': typeof ProblemRoute
+  '/profile': typeof ProfileRoute
   '/solution': typeof SolutionRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/problem': typeof ProblemRoute
+  '/profile': typeof ProfileRoute
   '/solution': typeof SolutionRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/problem': typeof ProblemRoute
+  '/profile': typeof ProfileRoute
   '/solution': typeof SolutionRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/problem'
+    | '/profile'
     | '/solution'
     | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/problem'
+    | '/profile'
     | '/solution'
     | '/api/chat'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/problem'
+    | '/profile'
     | '/solution'
     | '/api/chat'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   ProblemRoute: typeof ProblemRoute
+  ProfileRoute: typeof ProfileRoute
   SolutionRoute: typeof SolutionRoute
   ApiChatRoute: typeof ApiChatRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProblemRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solution': {
       id: '/solution'
       path: '/solution'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   ProblemRoute: ProblemRoute,
+  ProfileRoute: ProfileRoute,
   SolutionRoute: SolutionRoute,
   ApiChatRoute: ApiChatRoute,
 }
