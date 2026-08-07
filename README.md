@@ -1,5 +1,7 @@
 # 🩺 DoseGuard AI Health
-
+<h3 align="center">
+This project is hosted on <b>Lovable</b>. The application itself was developed and customized independently.
+</h3>
 DoseGuard AI Health is an AI-powered healthcare platform designed to assist users in monitoring their health, managing medications, and receiving intelligent healthcare guidance through an AI chatbot.
 
 The platform combines a modern web interface with secure authentication, health tracking, and AI-powered assistance to improve medication adherence and promote healthier lifestyles.
