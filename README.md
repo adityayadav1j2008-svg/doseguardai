@@ -196,26 +196,4 @@ npm run server
 
 ---
 
-## 🤝 Contributing
 
-Contributions are welcome.
-
-Fork the repository, create a feature branch, and submit a pull request.
-
----
-
-## 📄 License
-
-This project is intended for educational and demonstration purposes.
-
----
-
-## 👨‍💻 Author
-
-**Aditya Yadav**
-
-Computer Science Engineering Student
-
-Chandigarh University
-
----
